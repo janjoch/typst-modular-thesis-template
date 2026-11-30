@@ -1,26 +1,10 @@
-// Copyright 2026 ETH Zurich.
-// Licensed under the Apache License, Version 2.0, see LICENSE for details.
-// SPDX-License-Identifier: Apache-2.0
-//
-// Author: Tim Fischer <fischeti@iis.ee.ethz.ch>
-//
-// Quick reference guide for Typst, aimed at LaTeX users.
-// Included by default as the first appendix by the thesis template.
-// To replace it with your own appendices, pass an appendices array:
-//
-//   #show: thesis.with(
-//     appendices: (
-//       include "/chapters/appendix.typ",
-//     ),
-//   )
+// This guide was adapted from https://github.com/pulp-platform/iis-typst
 
 #import "@preview/gentle-clues:1.3.1": code, info, tip
 
 = Typst Quick Guide <ch:quick-guide>
 
-Typst is a modern typesetting system designed as a faster, more ergonomic
-alternative to LaTeX. This guide covers the most common tasks for writing a
-thesis, with LaTeX equivalents shown alongside every Typst example.
+Typst is a modern typesetting system designed as a faster, more ergonomic alternative to LaTeX. This guide covers the most common tasks for writing a thesis, with LaTeX equivalents shown alongside every Typst example.
 
 #info[
   The full Typst documentation is available at
@@ -162,7 +146,15 @@ As shown in @fig:arch and discussed in @chap:intro ...
 
 #code[```typ
 #show: thesis.with(
-  bibliography: bibliography("references.bib", style: "ieee", full: true),
+  after: (
+    mtt-bibliography(
+      bibliography(
+        "references.bib",
+        style: "ieee",
+        full: true,
+      )
+    )
+  ),
 )
 
 As shown in @smith2023 ...      // equivalent to \cite{smith2023}
